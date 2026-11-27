@@ -13,6 +13,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full technical specification incl
 - Database schema (§6)
 - API contracts (§7)
 
+
 ## Tech Stack
 
 | Component | Technology |
@@ -144,7 +145,7 @@ Frontend is running at http://localhost:5173/
 ✅ GET /api/banks/scorecard — returns 200 with real bank seed data (Airtel, Axis, Canara, HDFC, ICICI, etc.)
 ✅ No CORS errors — WebCorsConfig properly scoped to localhost:5173
 ✅ Bank scorecard rendering — 10+ banks displayed with reliability bars
-The key fix was adding @EntityGraph(attributePaths = {"remitterBank", "beneficiaryBank"}) to the repository's findAll() methods — the open-in-view: false setting meant lazy-loaded bank relationships threw LazyInitializationException when the controller tried to access them outside the transaction boundary.
+The key fix was adding @EntityGraph(attributePaths = {"remitterBank", "beneficiaryBank"}) to the repository's findAll() methods — the open-in-view: false setting meant lazy-loaded bank relationships threw LazyInitializationException when the controller tried to access them outside the transaction boundary..
 
 The dashboard is live at http://localhost:5173/ — send a webhook to POST /api/webhooks/transaction to see live transactions flow through with real-time WebSocket updates, TAT countdown timers, and state badges.
 
